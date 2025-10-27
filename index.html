@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Beautiful README Generator</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app" data-theme="light">
+      <header class="app__header">
+        <div>
+          <h1>Beautiful README Generator</h1>
+          <p>Create professional, eye-catching README files in minutes.</p>
+        </div>
+        <div class="header__actions">
+          <button id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+          <button id="clearWorkspace" class="button--ghost">Reset</button>
+          <button id="saveWorkspace" class="button--primary">Save Progress</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel panel--settings" aria-label="README configuration">
+          <div class="panel__group">
+            <label class="field">
+              <span class="field__label">Project Title</span>
+              <input
+                type="text"
+                id="projectTitle"
+                data-field="title"
+                placeholder="e.g. Awesome CLI Toolkit"
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">Tagline</span>
+              <input
+                type="text"
+                id="projectTagline"
+                data-field="tagline"
+                placeholder="One sentence pitch for your project"
+              />
+            </label>
+            <label class="field">
+              <span class="field__label">Short Description</span>
+              <textarea
+                id="projectDescription"
+                rows="3"
+                data-field="description"
+                placeholder="Explain what your project does and why it matters."
+              ></textarea>
+            </label>
+          </div>
+
+          <div class="panel__group">
+            <h2 class="panel__title">Choose a Template</h2>
+            <div id="templateSelector" class="template-selector" role="tablist"></div>
+          </div>
+
+          <div class="panel__group">
+            <h2 class="panel__title">Quick Sections</h2>
+            <p class="panel__description">
+              Toggle sections to auto-populate common README content. You can edit
+              everything afterwards.
+            </p>
+            <div class="quick-sections" id="quickSections"></div>
+          </div>
+
+          <div class="panel__group">
+            <h2 class="panel__title">Content</h2>
+            <label class="field">
+              <span class="field__label">Installation</span>
+              <textarea id="installation" data-field="installation" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label">Usage</span>
+              <textarea id="usage" data-field="usage" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label">Features</span>
+              <textarea id="features" data-field="features" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label">Contributing</span>
+              <textarea id="contributing" data-field="contributing" rows="3"></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label">License</span>
+              <textarea id="license" data-field="license" rows="2"></textarea>
+            </label>
+            <label class="field">
+              <span class="field__label">Additional Notes</span>
+              <textarea id="additional" data-field="additional" rows="3"></textarea>
+            </label>
+          </div>
+
+          <div class="panel__group">
+            <h2 class="panel__title">Badge Generator</h2>
+            <div class="badge-generator" id="badgeGenerator"></div>
+          </div>
+
+          <div class="panel__group">
+            <h2 class="panel__title">Add Custom Section</h2>
+            <div class="custom-section">
+              <label class="field">
+                <span class="field__label">Section Title</span>
+                <input id="customSectionTitle" type="text" placeholder="e.g. Roadmap" />
+              </label>
+              <label class="field">
+                <span class="field__label">Section Content</span>
+                <textarea id="customSectionContent" rows="3"></textarea>
+              </label>
+              <div class="custom-section__actions">
+                <label class="field">
+                  <span class="field__label">Emoji</span>
+                  <input
+                    type="text"
+                    id="customEmoji"
+                    placeholder="✨"
+                    list="emojiList"
+                    maxlength="2"
+                    aria-label="Emoji"
+                  />
+                  <datalist id="emojiList"></datalist>
+                </label>
+                <button id="addCustomSection" class="button--primary">Add Section</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel panel--preview" aria-label="README preview">
+          <div class="preview__toolbar">
+            <button id="copyMarkdown" class="button--primary">Copy Markdown</button>
+            <button id="downloadMarkdown" class="button--ghost">Download .md</button>
+            <button id="loadWorkspace" class="button--ghost">Load Saved</button>
+          </div>
+          <div class="preview" id="preview" tabindex="0" aria-live="polite"></div>
+          <div class="preview__raw">
+            <h2>Markdown Output</h2>
+            <textarea id="markdownOutput" readonly rows="12"></textarea>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
